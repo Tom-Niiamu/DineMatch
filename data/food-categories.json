@@ -1,0 +1,38 @@
+[
+  {
+    "id": "local",
+    "name": "Local dishes",
+    "emoji": "🍲",
+    "description": "Waakye, banku, fufu"
+  },
+  {
+    "id": "rice",
+    "name": "Rice and Jollof",
+    "emoji": "🍚",
+    "description": "Jollof, fried rice"
+  },
+  {
+    "id": "grill",
+    "name": "Grills & BBQ",
+    "emoji": "🍖",
+    "description": "Chicken, khebab"
+  },
+  {
+    "id": "fast",
+    "name": "Fast Food",
+    "emoji": "🍔",
+    "description": "Burgers, shawarma"
+  },
+  {
+    "id": "conti",
+    "name": "Continental",
+    "emoji": "🍝",
+    "description": "Pasta, steak, pizza"
+  },
+  {
+    "id": "veg",
+    "name": "Vegetarian",
+    "emoji": "🥗",
+    "description": "Meat-free plates"
+  }
+]

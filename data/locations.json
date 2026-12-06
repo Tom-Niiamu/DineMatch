@@ -1,0 +1,118 @@
+[
+  {
+    "id": "accra",
+    "name": "Accra",
+    "center": {
+      "lat": 5.6037,
+      "lon": -0.187
+    },
+    "bounds": {
+      "south": 5.45,
+      "west": -0.45,
+      "north": 5.78,
+      "east": 0.05
+    },
+    "neighborhoods": [
+      {
+        "id": "osu",
+        "name": "Osu",
+        "center": {
+          "lat": 5.556,
+          "lon": -0.182
+        },
+        "coordinateType": "area-center-not-restaurant-pin",
+        "verified": false
+      },
+      {
+        "id": "east-legon",
+        "name": "East Legon",
+        "center": {
+          "lat": 5.635,
+          "lon": -0.157
+        },
+        "coordinateType": "area-center-not-restaurant-pin",
+        "verified": false
+      },
+      {
+        "id": "madina",
+        "name": "Madina",
+        "center": {
+          "lat": 5.669,
+          "lon": -0.167
+        },
+        "coordinateType": "area-center-not-restaurant-pin",
+        "verified": false
+      },
+      {
+        "id": "spintex",
+        "name": "Spintex",
+        "center": {
+          "lat": 5.635,
+          "lon": -0.104
+        },
+        "coordinateType": "area-center-not-restaurant-pin",
+        "verified": false
+      },
+      {
+        "id": "labone",
+        "name": "Labone",
+        "center": {
+          "lat": 5.575,
+          "lon": -0.175
+        },
+        "coordinateType": "area-center-not-restaurant-pin",
+        "verified": false
+      },
+      {
+        "id": "adabraka",
+        "name": "Adabraka",
+        "center": {
+          "lat": 5.5636,
+          "lon": -0.2116
+        },
+        "coordinateType": "area-center-not-restaurant-pin",
+        "verified": false
+      },
+      {
+        "id": "kokomlemle",
+        "name": "Kokomlemle",
+        "center": {
+          "lat": 5.577,
+          "lon": -0.208
+        },
+        "coordinateType": "area-center-not-restaurant-pin",
+        "verified": false
+      },
+      {
+        "id": "legon",
+        "name": "Legon",
+        "center": {
+          "lat": 5.6508,
+          "lon": -0.187
+        },
+        "coordinateType": "area-center-not-restaurant-pin",
+        "verified": false
+      },
+      {
+        "id": "lapaz",
+        "name": "Lapaz",
+        "center": {
+          "lat": 5.606,
+          "lon": -0.253
+        },
+        "coordinateType": "area-center-not-restaurant-pin",
+        "verified": false
+      },
+      {
+        "id": "dansoman",
+        "name": "Dansoman",
+        "center": {
+          "lat": 5.543,
+          "lon": -0.265
+        },
+        "coordinateType": "area-center-not-restaurant-pin",
+        "verified": false
+      }
+    ]
+  }
+]

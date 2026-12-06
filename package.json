@@ -1,0 +1,17 @@
+{
+  "name": "dinematch",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build-netlify.mjs",
+    "dev": "netlify dev --port 8888",
+    "start": "netlify dev --port 8888",
+    "test": "node --test tests/data.test.js"
+  },
+  "devDependencies": {
+    "netlify-cli": "^27.23.0"
+  }
+}

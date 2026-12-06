@@ -1,0 +1,21 @@
+/node_modules/
+.env
+.env.*
+.netlify/
+/dist/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Python environments
+.venv/
+venv/
+__pycache__/
+
+# Logs
+*.log
+
+# Unidentified executable
+10336604.exe

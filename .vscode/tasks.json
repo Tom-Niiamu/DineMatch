@@ -1,0 +1,31 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start DineMatch server",
+      "type": "process",
+      "command": "C:\\Python314\\python.exe",
+      "args": [
+        "-m",
+        "http.server",
+        "5500",
+        "--directory",
+        "${workspaceFolder}"
+      ],
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "dinematch",
+        "pattern": {
+          "regexp": "^(.*)$",
+          "file": 1,
+          "message": 1
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".+",
+          "endsPattern": "Serving HTTP on .* port 5500"
+        }
+      }
+    }
+  ]
+}

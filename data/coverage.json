@@ -1,0 +1,1956 @@
+{
+  "sourceFiles": [
+    "DineMatch_Master_8_Per_Group_Per_Combination.xlsx",
+    "DineMatch_Synthetic_8_Per_Combination.csv"
+  ],
+  "targetPerCombination": 8,
+  "combinationCount": 240,
+  "groups": {
+    "verified": {
+      "restaurantRecords": 9,
+      "menuRecords": 51,
+      "combinationsMeetingTarget": 0,
+      "combinationsWithMatches": 43,
+      "maxPerCombination": 2,
+      "combinationsBelowTarget": 240
+    },
+    "unverified": {
+      "restaurantRecords": 13,
+      "menuRecords": 3,
+      "combinationsMeetingTarget": 0,
+      "combinationsWithMatches": 0,
+      "maxPerCombination": 0,
+      "combinationsBelowTarget": 240
+    },
+    "synthetic": {
+      "restaurantRecords": 480,
+      "menuRecords": 1920,
+      "combinationsMeetingTarget": 240,
+      "combinationsWithMatches": 240,
+      "maxPerCombination": 8,
+      "combinationsBelowTarget": 0
+    }
+  },
+  "combinations": [
+    {
+      "location": "Osu",
+      "category": "Local dishes",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Osu",
+      "category": "Local dishes",
+      "budget": "GH₵30–GH₵60",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Osu",
+      "category": "Local dishes",
+      "budget": "GH₵60–GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Osu",
+      "category": "Local dishes",
+      "budget": "Above GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Osu",
+      "category": "Rice and Jollof",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Osu",
+      "category": "Rice and Jollof",
+      "budget": "GH₵30–GH₵60",
+      "verified": 1,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Osu",
+      "category": "Rice and Jollof",
+      "budget": "GH₵60–GH₵120",
+      "verified": 1,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Osu",
+      "category": "Rice and Jollof",
+      "budget": "Above GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Osu",
+      "category": "Grills & BBQ",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Osu",
+      "category": "Grills & BBQ",
+      "budget": "GH₵30–GH₵60",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Osu",
+      "category": "Grills & BBQ",
+      "budget": "GH₵60–GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Osu",
+      "category": "Grills & BBQ",
+      "budget": "Above GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Osu",
+      "category": "Fast Food",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Osu",
+      "category": "Fast Food",
+      "budget": "GH₵30–GH₵60",
+      "verified": 1,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Osu",
+      "category": "Fast Food",
+      "budget": "GH₵60–GH₵120",
+      "verified": 1,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Osu",
+      "category": "Fast Food",
+      "budget": "Above GH₵120",
+      "verified": 1,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Osu",
+      "category": "Continental",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Osu",
+      "category": "Continental",
+      "budget": "GH₵30–GH₵60",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Osu",
+      "category": "Continental",
+      "budget": "GH₵60–GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Osu",
+      "category": "Continental",
+      "budget": "Above GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Osu",
+      "category": "Vegetarian",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Osu",
+      "category": "Vegetarian",
+      "budget": "GH₵30–GH₵60",
+      "verified": 1,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Osu",
+      "category": "Vegetarian",
+      "budget": "GH₵60–GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Osu",
+      "category": "Vegetarian",
+      "budget": "Above GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "East Legon",
+      "category": "Local dishes",
+      "budget": "Under GH₵30",
+      "verified": 1,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "East Legon",
+      "category": "Local dishes",
+      "budget": "GH₵30–GH₵60",
+      "verified": 1,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "East Legon",
+      "category": "Local dishes",
+      "budget": "GH₵60–GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "East Legon",
+      "category": "Local dishes",
+      "budget": "Above GH₵120",
+      "verified": 1,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "East Legon",
+      "category": "Rice and Jollof",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "East Legon",
+      "category": "Rice and Jollof",
+      "budget": "GH₵30–GH₵60",
+      "verified": 2,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "East Legon",
+      "category": "Rice and Jollof",
+      "budget": "GH₵60–GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "East Legon",
+      "category": "Rice and Jollof",
+      "budget": "Above GH₵120",
+      "verified": 2,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "East Legon",
+      "category": "Grills & BBQ",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "East Legon",
+      "category": "Grills & BBQ",
+      "budget": "GH₵30–GH₵60",
+      "verified": 1,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "East Legon",
+      "category": "Grills & BBQ",
+      "budget": "GH₵60–GH₵120",
+      "verified": 2,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "East Legon",
+      "category": "Grills & BBQ",
+      "budget": "Above GH₵120",
+      "verified": 2,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "East Legon",
+      "category": "Fast Food",
+      "budget": "Under GH₵30",
+      "verified": 1,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "East Legon",
+      "category": "Fast Food",
+      "budget": "GH₵30–GH₵60",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "East Legon",
+      "category": "Fast Food",
+      "budget": "GH₵60–GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "East Legon",
+      "category": "Fast Food",
+      "budget": "Above GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "East Legon",
+      "category": "Continental",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "East Legon",
+      "category": "Continental",
+      "budget": "GH₵30–GH₵60",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "East Legon",
+      "category": "Continental",
+      "budget": "GH₵60–GH₵120",
+      "verified": 2,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "East Legon",
+      "category": "Continental",
+      "budget": "Above GH₵120",
+      "verified": 1,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "East Legon",
+      "category": "Vegetarian",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "East Legon",
+      "category": "Vegetarian",
+      "budget": "GH₵30–GH₵60",
+      "verified": 1,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "East Legon",
+      "category": "Vegetarian",
+      "budget": "GH₵60–GH₵120",
+      "verified": 2,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "East Legon",
+      "category": "Vegetarian",
+      "budget": "Above GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Madina",
+      "category": "Local dishes",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Madina",
+      "category": "Local dishes",
+      "budget": "GH₵30–GH₵60",
+      "verified": 1,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Madina",
+      "category": "Local dishes",
+      "budget": "GH₵60–GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Madina",
+      "category": "Local dishes",
+      "budget": "Above GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Madina",
+      "category": "Rice and Jollof",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Madina",
+      "category": "Rice and Jollof",
+      "budget": "GH₵30–GH₵60",
+      "verified": 1,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Madina",
+      "category": "Rice and Jollof",
+      "budget": "GH₵60–GH₵120",
+      "verified": 1,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Madina",
+      "category": "Rice and Jollof",
+      "budget": "Above GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Madina",
+      "category": "Grills & BBQ",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Madina",
+      "category": "Grills & BBQ",
+      "budget": "GH₵30–GH₵60",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Madina",
+      "category": "Grills & BBQ",
+      "budget": "GH₵60–GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Madina",
+      "category": "Grills & BBQ",
+      "budget": "Above GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Madina",
+      "category": "Fast Food",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Madina",
+      "category": "Fast Food",
+      "budget": "GH₵30–GH₵60",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Madina",
+      "category": "Fast Food",
+      "budget": "GH₵60–GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Madina",
+      "category": "Fast Food",
+      "budget": "Above GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Madina",
+      "category": "Continental",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Madina",
+      "category": "Continental",
+      "budget": "GH₵30–GH₵60",
+      "verified": 1,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Madina",
+      "category": "Continental",
+      "budget": "GH₵60–GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Madina",
+      "category": "Continental",
+      "budget": "Above GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Madina",
+      "category": "Vegetarian",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Madina",
+      "category": "Vegetarian",
+      "budget": "GH₵30–GH₵60",
+      "verified": 1,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Madina",
+      "category": "Vegetarian",
+      "budget": "GH₵60–GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Madina",
+      "category": "Vegetarian",
+      "budget": "Above GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Spintex",
+      "category": "Local dishes",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Spintex",
+      "category": "Local dishes",
+      "budget": "GH₵30–GH₵60",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Spintex",
+      "category": "Local dishes",
+      "budget": "GH₵60–GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Spintex",
+      "category": "Local dishes",
+      "budget": "Above GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Spintex",
+      "category": "Rice and Jollof",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Spintex",
+      "category": "Rice and Jollof",
+      "budget": "GH₵30–GH₵60",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Spintex",
+      "category": "Rice and Jollof",
+      "budget": "GH₵60–GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Spintex",
+      "category": "Rice and Jollof",
+      "budget": "Above GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Spintex",
+      "category": "Grills & BBQ",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Spintex",
+      "category": "Grills & BBQ",
+      "budget": "GH₵30–GH₵60",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Spintex",
+      "category": "Grills & BBQ",
+      "budget": "GH₵60–GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Spintex",
+      "category": "Grills & BBQ",
+      "budget": "Above GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Spintex",
+      "category": "Fast Food",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Spintex",
+      "category": "Fast Food",
+      "budget": "GH₵30–GH₵60",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Spintex",
+      "category": "Fast Food",
+      "budget": "GH₵60–GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Spintex",
+      "category": "Fast Food",
+      "budget": "Above GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Spintex",
+      "category": "Continental",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Spintex",
+      "category": "Continental",
+      "budget": "GH₵30–GH₵60",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Spintex",
+      "category": "Continental",
+      "budget": "GH₵60–GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Spintex",
+      "category": "Continental",
+      "budget": "Above GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Spintex",
+      "category": "Vegetarian",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Spintex",
+      "category": "Vegetarian",
+      "budget": "GH₵30–GH₵60",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Spintex",
+      "category": "Vegetarian",
+      "budget": "GH₵60–GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Spintex",
+      "category": "Vegetarian",
+      "budget": "Above GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Labone",
+      "category": "Local dishes",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Labone",
+      "category": "Local dishes",
+      "budget": "GH₵30–GH₵60",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Labone",
+      "category": "Local dishes",
+      "budget": "GH₵60–GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Labone",
+      "category": "Local dishes",
+      "budget": "Above GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Labone",
+      "category": "Rice and Jollof",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Labone",
+      "category": "Rice and Jollof",
+      "budget": "GH₵30–GH₵60",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Labone",
+      "category": "Rice and Jollof",
+      "budget": "GH₵60–GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Labone",
+      "category": "Rice and Jollof",
+      "budget": "Above GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Labone",
+      "category": "Grills & BBQ",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Labone",
+      "category": "Grills & BBQ",
+      "budget": "GH₵30–GH₵60",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Labone",
+      "category": "Grills & BBQ",
+      "budget": "GH₵60–GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Labone",
+      "category": "Grills & BBQ",
+      "budget": "Above GH₵120",
+      "verified": 1,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Labone",
+      "category": "Fast Food",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Labone",
+      "category": "Fast Food",
+      "budget": "GH₵30–GH₵60",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Labone",
+      "category": "Fast Food",
+      "budget": "GH₵60–GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Labone",
+      "category": "Fast Food",
+      "budget": "Above GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Labone",
+      "category": "Continental",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Labone",
+      "category": "Continental",
+      "budget": "GH₵30–GH₵60",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Labone",
+      "category": "Continental",
+      "budget": "GH₵60–GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Labone",
+      "category": "Continental",
+      "budget": "Above GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Labone",
+      "category": "Vegetarian",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Labone",
+      "category": "Vegetarian",
+      "budget": "GH₵30–GH₵60",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Labone",
+      "category": "Vegetarian",
+      "budget": "GH₵60–GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Labone",
+      "category": "Vegetarian",
+      "budget": "Above GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Adabraka",
+      "category": "Local dishes",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Adabraka",
+      "category": "Local dishes",
+      "budget": "GH₵30–GH₵60",
+      "verified": 1,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Adabraka",
+      "category": "Local dishes",
+      "budget": "GH₵60–GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Adabraka",
+      "category": "Local dishes",
+      "budget": "Above GH₵120",
+      "verified": 1,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Adabraka",
+      "category": "Rice and Jollof",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Adabraka",
+      "category": "Rice and Jollof",
+      "budget": "GH₵30–GH₵60",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Adabraka",
+      "category": "Rice and Jollof",
+      "budget": "GH₵60–GH₵120",
+      "verified": 1,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Adabraka",
+      "category": "Rice and Jollof",
+      "budget": "Above GH₵120",
+      "verified": 1,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Adabraka",
+      "category": "Grills & BBQ",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Adabraka",
+      "category": "Grills & BBQ",
+      "budget": "GH₵30–GH₵60",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Adabraka",
+      "category": "Grills & BBQ",
+      "budget": "GH₵60–GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Adabraka",
+      "category": "Grills & BBQ",
+      "budget": "Above GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Adabraka",
+      "category": "Fast Food",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Adabraka",
+      "category": "Fast Food",
+      "budget": "GH₵30–GH₵60",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Adabraka",
+      "category": "Fast Food",
+      "budget": "GH₵60–GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Adabraka",
+      "category": "Fast Food",
+      "budget": "Above GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Adabraka",
+      "category": "Continental",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Adabraka",
+      "category": "Continental",
+      "budget": "GH₵30–GH₵60",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Adabraka",
+      "category": "Continental",
+      "budget": "GH₵60–GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Adabraka",
+      "category": "Continental",
+      "budget": "Above GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Adabraka",
+      "category": "Vegetarian",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Adabraka",
+      "category": "Vegetarian",
+      "budget": "GH₵30–GH₵60",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Adabraka",
+      "category": "Vegetarian",
+      "budget": "GH₵60–GH₵120",
+      "verified": 1,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Adabraka",
+      "category": "Vegetarian",
+      "budget": "Above GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Kokomlemle",
+      "category": "Local dishes",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Kokomlemle",
+      "category": "Local dishes",
+      "budget": "GH₵30–GH₵60",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Kokomlemle",
+      "category": "Local dishes",
+      "budget": "GH₵60–GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Kokomlemle",
+      "category": "Local dishes",
+      "budget": "Above GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Kokomlemle",
+      "category": "Rice and Jollof",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Kokomlemle",
+      "category": "Rice and Jollof",
+      "budget": "GH₵30–GH₵60",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Kokomlemle",
+      "category": "Rice and Jollof",
+      "budget": "GH₵60–GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Kokomlemle",
+      "category": "Rice and Jollof",
+      "budget": "Above GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Kokomlemle",
+      "category": "Grills & BBQ",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Kokomlemle",
+      "category": "Grills & BBQ",
+      "budget": "GH₵30–GH₵60",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Kokomlemle",
+      "category": "Grills & BBQ",
+      "budget": "GH₵60–GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Kokomlemle",
+      "category": "Grills & BBQ",
+      "budget": "Above GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Kokomlemle",
+      "category": "Fast Food",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Kokomlemle",
+      "category": "Fast Food",
+      "budget": "GH₵30–GH₵60",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Kokomlemle",
+      "category": "Fast Food",
+      "budget": "GH₵60–GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Kokomlemle",
+      "category": "Fast Food",
+      "budget": "Above GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Kokomlemle",
+      "category": "Continental",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Kokomlemle",
+      "category": "Continental",
+      "budget": "GH₵30–GH₵60",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Kokomlemle",
+      "category": "Continental",
+      "budget": "GH₵60–GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Kokomlemle",
+      "category": "Continental",
+      "budget": "Above GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Kokomlemle",
+      "category": "Vegetarian",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Kokomlemle",
+      "category": "Vegetarian",
+      "budget": "GH₵30–GH₵60",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Kokomlemle",
+      "category": "Vegetarian",
+      "budget": "GH₵60–GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Kokomlemle",
+      "category": "Vegetarian",
+      "budget": "Above GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Legon",
+      "category": "Local dishes",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Legon",
+      "category": "Local dishes",
+      "budget": "GH₵30–GH₵60",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Legon",
+      "category": "Local dishes",
+      "budget": "GH₵60–GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Legon",
+      "category": "Local dishes",
+      "budget": "Above GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Legon",
+      "category": "Rice and Jollof",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Legon",
+      "category": "Rice and Jollof",
+      "budget": "GH₵30–GH₵60",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Legon",
+      "category": "Rice and Jollof",
+      "budget": "GH₵60–GH₵120",
+      "verified": 1,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Legon",
+      "category": "Rice and Jollof",
+      "budget": "Above GH₵120",
+      "verified": 1,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Legon",
+      "category": "Grills & BBQ",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Legon",
+      "category": "Grills & BBQ",
+      "budget": "GH₵30–GH₵60",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Legon",
+      "category": "Grills & BBQ",
+      "budget": "GH₵60–GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Legon",
+      "category": "Grills & BBQ",
+      "budget": "Above GH₵120",
+      "verified": 1,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Legon",
+      "category": "Fast Food",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Legon",
+      "category": "Fast Food",
+      "budget": "GH₵30–GH₵60",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Legon",
+      "category": "Fast Food",
+      "budget": "GH₵60–GH₵120",
+      "verified": 1,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Legon",
+      "category": "Fast Food",
+      "budget": "Above GH₵120",
+      "verified": 1,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Legon",
+      "category": "Continental",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Legon",
+      "category": "Continental",
+      "budget": "GH₵30–GH₵60",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Legon",
+      "category": "Continental",
+      "budget": "GH₵60–GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Legon",
+      "category": "Continental",
+      "budget": "Above GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Legon",
+      "category": "Vegetarian",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Legon",
+      "category": "Vegetarian",
+      "budget": "GH₵30–GH₵60",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Legon",
+      "category": "Vegetarian",
+      "budget": "GH₵60–GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Legon",
+      "category": "Vegetarian",
+      "budget": "Above GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Lapaz",
+      "category": "Local dishes",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Lapaz",
+      "category": "Local dishes",
+      "budget": "GH₵30–GH₵60",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Lapaz",
+      "category": "Local dishes",
+      "budget": "GH₵60–GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Lapaz",
+      "category": "Local dishes",
+      "budget": "Above GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Lapaz",
+      "category": "Rice and Jollof",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Lapaz",
+      "category": "Rice and Jollof",
+      "budget": "GH₵30–GH₵60",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Lapaz",
+      "category": "Rice and Jollof",
+      "budget": "GH₵60–GH₵120",
+      "verified": 1,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Lapaz",
+      "category": "Rice and Jollof",
+      "budget": "Above GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Lapaz",
+      "category": "Grills & BBQ",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Lapaz",
+      "category": "Grills & BBQ",
+      "budget": "GH₵30–GH₵60",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Lapaz",
+      "category": "Grills & BBQ",
+      "budget": "GH₵60–GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Lapaz",
+      "category": "Grills & BBQ",
+      "budget": "Above GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Lapaz",
+      "category": "Fast Food",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Lapaz",
+      "category": "Fast Food",
+      "budget": "GH₵30–GH₵60",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Lapaz",
+      "category": "Fast Food",
+      "budget": "GH₵60–GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Lapaz",
+      "category": "Fast Food",
+      "budget": "Above GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Lapaz",
+      "category": "Continental",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Lapaz",
+      "category": "Continental",
+      "budget": "GH₵30–GH₵60",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Lapaz",
+      "category": "Continental",
+      "budget": "GH₵60–GH₵120",
+      "verified": 1,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Lapaz",
+      "category": "Continental",
+      "budget": "Above GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Lapaz",
+      "category": "Vegetarian",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Lapaz",
+      "category": "Vegetarian",
+      "budget": "GH₵30–GH₵60",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Lapaz",
+      "category": "Vegetarian",
+      "budget": "GH₵60–GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Lapaz",
+      "category": "Vegetarian",
+      "budget": "Above GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Dansoman",
+      "category": "Local dishes",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Dansoman",
+      "category": "Local dishes",
+      "budget": "GH₵30–GH₵60",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Dansoman",
+      "category": "Local dishes",
+      "budget": "GH₵60–GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Dansoman",
+      "category": "Local dishes",
+      "budget": "Above GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Dansoman",
+      "category": "Rice and Jollof",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Dansoman",
+      "category": "Rice and Jollof",
+      "budget": "GH₵30–GH₵60",
+      "verified": 1,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Dansoman",
+      "category": "Rice and Jollof",
+      "budget": "GH₵60–GH₵120",
+      "verified": 1,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Dansoman",
+      "category": "Rice and Jollof",
+      "budget": "Above GH₵120",
+      "verified": 1,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Dansoman",
+      "category": "Grills & BBQ",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Dansoman",
+      "category": "Grills & BBQ",
+      "budget": "GH₵30–GH₵60",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Dansoman",
+      "category": "Grills & BBQ",
+      "budget": "GH₵60–GH₵120",
+      "verified": 1,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Dansoman",
+      "category": "Grills & BBQ",
+      "budget": "Above GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Dansoman",
+      "category": "Fast Food",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Dansoman",
+      "category": "Fast Food",
+      "budget": "GH₵30–GH₵60",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Dansoman",
+      "category": "Fast Food",
+      "budget": "GH₵60–GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Dansoman",
+      "category": "Fast Food",
+      "budget": "Above GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Dansoman",
+      "category": "Continental",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Dansoman",
+      "category": "Continental",
+      "budget": "GH₵30–GH₵60",
+      "verified": 1,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Dansoman",
+      "category": "Continental",
+      "budget": "GH₵60–GH₵120",
+      "verified": 1,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Dansoman",
+      "category": "Continental",
+      "budget": "Above GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Dansoman",
+      "category": "Vegetarian",
+      "budget": "Under GH₵30",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Dansoman",
+      "category": "Vegetarian",
+      "budget": "GH₵30–GH₵60",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Dansoman",
+      "category": "Vegetarian",
+      "budget": "GH₵60–GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    },
+    {
+      "location": "Dansoman",
+      "category": "Vegetarian",
+      "budget": "Above GH₵120",
+      "verified": 0,
+      "unverified": 0,
+      "synthetic": 8
+    }
+  ]
+}
