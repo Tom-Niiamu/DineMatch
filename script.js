@@ -3,7 +3,7 @@
 'use strict';
 
 /* ---------- settings you can change ---------- */
-const SUPPORT={phone:'',whatsapp:'',email:'support@dinematch.example',hours:'8:00 am to 10:00 pm, every day (sample hours)'};
+const SUPPORT={phone:'0203122589',whatsapp:'0203122589',email:'management@dinematch.com',hours:'8:00 am to 10:00 pm, every day (sample hours)'};
 
 /* ---------- data ---------- */
 let CITIES={};
@@ -20,7 +20,7 @@ const STAGE_NAMES={delivery:['Order received','Preparing your food','On the way'
 const OSM_TILES='https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 
 const $screen=document.getElementById('screen');
-let toastTimer,map=null,youMarker=null,flowEls=null,mapLayer=null,riderMarker=null,botTimer;
+let toastTimer,map=null,youMarker=null,flowEls=null,mapLayer=null,riderMarker=null,botTimer,speechRecognition=null;
 const storedBudgetValue=localStorage.getItem('dinematch_monthly_budget')??localStorage.getItem('chopnear_monthly_budget');
 const storedBudget=storedBudgetValue===null?NaN:Number(storedBudgetValue);
 const storedTheme='light';
@@ -32,7 +32,8 @@ const S={
   mp:{places:[],center:null,key:'',loading:false,offline:false},form:{dest:null,address:'',phone:'',pay:'cash',note:''},
   mode:'pickup',cart:{vendor:null,items:[]},orders:[],hist:[],chat:[],
   locating:false,watchId:null,monthlyBudget:Number.isFinite(storedBudget)&&storedBudget>=0?storedBudget:450,theme:storedTheme,
-  paymentPrompt:false,ratingOrder:null,dataError:null,dataReady:false
+  paymentPrompt:false,ratingOrder:null,dataError:null,dataReady:false,
+  aiOpen:false,aiRequest:'',aiSearched:false,aiListening:false,aiMessage:''
 };
 
 /* ---------- helpers ---------- */
@@ -162,6 +163,92 @@ function matchingMealsFor(p){
   })[0];
   return result?result.meals:[];
 }
+function aiFoodMatches(request){
+  return window.DineMatchFoodAssistant.findMeals(request,samplePlaces(null),{
+    categoryIds:FOODS.map(food=>food.k),neighbourhoods:Object.keys(city().areas),
+    cityId:S.city,cityName:city().name,defaultArea:S.area,limit:6
+  });
+}
+function aiFoodResultsHtml(){
+  if(!S.aiSearched)return '';
+  const matches=aiFoodMatches(S.aiRequest);
+  const response=matches.length
+    ?`Here are up to ${matches.length} menu match${matches.length===1?'':'es'}${S.aiRequest?' for “'+esc(S.aiRequest)+'”':''}. Review the listed price before ordering.`
+    :'No menu items matched that request. Try a dish or category such as jollof, waakye, or vegetarian, and add a budget or area if you like.';
+  return `<div class="ai-food-results" aria-live="polite"><p class="ai-food-response">${response}</p>
+    ${matches.length?`<div class="ai-food-list">${matches.map(({place,meal})=>`<article class="ai-food-result">
+      <div><b>${esc(meal.name)}</b><span>${esc(place.name)}${place.area?' · '+esc(place.area):''}</span>
+        <small>${typeof meal.price==='number'?money(meal.price):'Price requires verification'}${meal.priceStatus==='verified'?' · verified menu price':' · price needs verification'}</small></div>
+      <button type="button" data-a="ai-order" data-id="${esc(place.id)}" data-k="${esc(meal.key)}">Choose</button>
+    </article>`).join('')}</div>`:''}
+  </div>`;
+}
+function runAiFoodSearch(){
+  S.aiOpen=true;
+  S.aiRequest=document.getElementById('ai-food-request')?.value.trim()||S.aiRequest.trim();
+  if(!S.aiRequest){toast('Tell me what you would like to eat first.');return}
+  S.aiSearched=true;S.aiMessage='';render(true);
+}
+function aiFoodAssistantHtml(){
+  if(![0,4,5,6,7,8,10,11,12,16,18].includes(S.step)||S.dataError)return '';
+  const panel=S.aiOpen?`<section class="ai-food-panel" role="dialog" aria-labelledby="ai-food-title">
+    <header class="ai-food-panel-head"><div><h2 id="ai-food-title">Order with your voice</h2><p>Say the dish, budget, and area together.</p></div>
+      <button type="button" data-a="ai-close" aria-label="Close voice order assistant">×</button></header>
+    <label class="ai-food-label" for="ai-food-request">Or type your order</label>
+    <div class="ai-food-input-row"><input id="ai-food-request" value="${esc(S.aiRequest)}" placeholder="Jollof under 50 cedis in Madina" autocomplete="off"></div>
+    <button type="button" class="ai-food-submit" data-a="ai-search">Find dishes</button>
+    <p class="ai-food-note" role="status">${S.aiMessage||'Tap the microphone to speak. Browser speech recognition may need internet access.'}</p>
+    ${aiFoodResultsHtml()}
+  </section>`:'';
+  const label=S.aiListening?'Stop voice order':'Start a voice order';
+  const launcher=`<button type="button" class="ai-food-launcher${S.aiListening?' listening':''}" data-a="ai-voice" aria-label="${label}" aria-pressed="${S.aiListening}">
+    ${svg('<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0014 0v-2M12 19v3M8 22h8"/>')}
+  </button>`;
+  return panel+launcher;
+}
+function startVoiceFoodSearch(){
+  if(speechRecognition&&S.aiListening){speechRecognition.stop();return}
+  S.aiOpen=true;S.aiSearched=false;S.aiMessage='Starting voice input...';render(true);
+  const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!Recognition){S.aiMessage='Voice input is not supported in this browser. Type your request instead.';render(true);return}
+  const recognition=new Recognition();
+  recognition.lang='en-GH';recognition.interimResults=false;recognition.maxAlternatives=1;
+  recognition.onstart=()=>{S.aiListening=true;S.aiMessage='Listening. Say what you would like to order.';render(true)};
+  recognition.onresult=event=>{
+    const transcript=event.results&&event.results[0]&&event.results[0][0]&&event.results[0][0].transcript;
+    if(typeof transcript==='string'&&transcript.trim()){
+      S.aiRequest=transcript.trim();S.aiSearched=true;S.aiMessage='I heard: '+S.aiRequest+'. Finding matching dishes now.';
+    }else S.aiMessage='I could not hear a request. Try again or type what you want.';
+    S.aiListening=false;render(true);
+  };
+  recognition.onerror=event=>{
+    S.aiListening=false;
+    const messages={
+      'not-allowed':'Microphone access was blocked. Allow microphone access or type your request.',
+      'service-not-allowed':'The browser blocked its speech-recognition service. Check browser settings or type your request.',
+      'no-speech':'No speech was heard. Check that your microphone is unmuted, then try again or type your request.',
+      'audio-capture':'No microphone was detected. Connect or select a microphone, then try again or type your request.',
+      network:'The browser could not reach its speech-recognition service. Check your connection, retry, or type your request.',
+      'language-not-supported':'The browser speech service does not support this language setting. Try another supported browser language or type your request.',
+      aborted:'Voice input was stopped. Try again or type your request.'
+    };
+    const errorCode=typeof event.error==='string'?event.error:'';
+    S.aiMessage=messages[errorCode]||`Voice input failed${errorCode?' ('+errorCode+')':''}. Try again or type your request.`;
+    render(true);
+  };
+  recognition.onend=()=>{
+    if(S.aiListening&&!S.aiSearched)S.aiMessage='Voice input stopped. Try again or type your request.';
+    S.aiListening=false;
+    if(speechRecognition===recognition)speechRecognition=null;
+    render(true);
+  };
+  speechRecognition=recognition;
+  try{recognition.start()}
+  catch(error){
+    speechRecognition=null;S.aiListening=false;S.aiMessage='Could not start voice input. Try again or type your request.';
+    console.error('DineMatch voice search could not start:',error);render(true);
+  }
+}
 const dimg=(k,image)=>{const src=safeImageUrl(image);return `<div class="dimg" aria-hidden="true">${src?`<img src="${esc(src)}" alt="" loading="eager">`:'🍽️'}</div>`};
 
 /* ---------- loading matches ---------- */
@@ -276,7 +363,7 @@ function botReply(t){
   if(/agent|human|person|call|speak|talk/.test(s))return 'Our agents are online '+SUPPORT.hours+'. Use Call, WhatsApp or Email above and quote your order number.';
   if(/cancel/.test(s))return o?'You can cancel an order before it is on the way. Open it in Orders and tap Cancel order.':'You have no orders to cancel.';
   if(/where|track|status|eta|arriv|how long|order/.test(s))return o?`Order ${o.id} from ${o.vendor.name}: ${stageName(o)}.`:'You have no orders yet. Find a place in Matches and add food to your basket.';
-  if(/pay|momo|money|charge|refund|price|fee/.test(s))return 'Check the prompt on your phone and confirm the amount. If you were charged for a cancelled or missing order, send us the order number and an agent will review it. In this demo no real money is taken.';
+  if(/pay|momo|money|charge|refund|price|fee/.test(s))return 'Check the prompt on your phone and confirm the amount. If you were charged for a cancelled or missing order, send us the order number and an agent will review it.';
   if(/address|location|change|wrong place/.test(s))return 'To change a delivery address, cancel the order before it is on the way and order again with the new address. Or call us and quote your order number.';
   if(/missing|wrong|cold|bad|late|quality|complain|vendor|rider|food/.test(s))return 'Sorry about that. Tell us the order number and what went wrong. An agent will follow up with you and the vendor.';
   return 'I did not catch that. Pick a topic below, or ask for an agent.';
@@ -495,7 +582,6 @@ const views={
         <div class="home-delivery-card"><span class="home-delivery-icon" aria-hidden="true">🛵</span><div class="home-delivery-copy"><h2>Lower delivery fees</h2><p>Pick up to skip delivery fees.</p></div><button class="home-delivery-action" data-a="home-pickup" aria-label="Browse pickup options">Pickup <span aria-hidden="true">→</span></button></div>
       </section>
       <section class="home-section"><div class="home-section-head"><h2>Explore local favourites</h2><button data-a="home-food" data-k="local">See all</button></div><div class="home-rail">${localFavourites}</div></section>
-      <p class="credit data-disclosure"><a href="image-credits.html" target="_blank" rel="noopener">Photo credits</a></p>
     </div>`;
   },
   1(){return `<div class="view q">${topbar(1)}<h2>What are you craving?</h2><p class="sub">Pick one or more, then continue.</p>
@@ -513,6 +599,12 @@ const views={
       <h2>Your matches</h2><p class="sum">${[...S.foods].map(foodName).join(', ')||'Any category'} · ${S.budget===null?'Any budget':BUDGETS[S.budget].n} · ${esc(S.live?'near you':(S.area||'Any location'))}. <button data-a="edit">Change answers</button></p>`;
     if(S.loading)return `<div class="view rh">${head}<p class="livebar">Finding places near ${esc(S.live?'you':(S.area||city().name))}...</p><div class="skel"><i></i><i></i><i></i></div></div>`;
     const list=rank();
+    const pick=list[0];
+    const smartPick=pick&&hasAnswers()?`<aside class="match-ai-insight" aria-label="DineMatch recommendation">
+      <strong>DineMatch smart pick</strong>
+      <p>${esc(pick.p.name)} is your strongest match${pick.matches[0]?' for '+esc(pick.matches[0].name):''} based on your selected filters.</p>
+      <small>Ranked from menu categories and prices; distance is included only when your live location is available.</small>
+    </aside>`:'';
     const controls=`<section class="match-controls" aria-label="Restaurant filters">
       <label class="match-search" for="restaurant-search">Search restaurants or dishes
         <input class="inp" id="restaurant-search" type="search" value="${esc(S.search)}" placeholder="Restaurant name, dish, or address" autocomplete="off">
@@ -526,14 +618,13 @@ const views={
         ${FOODS.map(f=>`<button class="chip" data-a="food" data-k="${esc(f.k)}" aria-pressed="${S.foods.has(f.k)}">${esc(f.e)} ${esc(f.n)}</button>`).join('')}
       </div>
       <div class="match-control-foot"><button class="pill" data-a="clear-filters">Clear all filters</button></div>
-      <p class="credit data-disclosure"><a href="image-credits.html" target="_blank" rel="noopener">Photo credits</a></p>
     </section>
     <p class="match-count" id="match-count" aria-live="polite">${list.length} matching restaurant${list.length===1?'':'s'}</p>`;
     if(!list.length)return `<div class="view rh">${head}${controls}${statusLine()}<div class="empty"><b>No meals match those filters</b><p>Only menu items that satisfy the selected location, category, budget, and search are included. Unknown prices are excluded when a budget is selected. Try clearing or changing a filter.</p></div></div>`;
     const seg=`<div class="seg" role="group" aria-label="Show as"><button data-a="view" data-v="list" aria-pressed="${S.view==='list'}">List</button><button data-a="view" data-v="map" aria-pressed="${S.view==='map'}">Map</button></div>`;
     const body=S.view==='map'?`<div class="mapbox-wrap"><div class="mapbox" id="map4" role="region" aria-label="Map of matches"></div><button class="map-reset" data-a="resetmap" type="button">Reset to ${esc(S.area||city().name)}</button></div><p class="maphint">${S.live?'Verified restaurant pins appear when coordinates are available.':'Enable live location to calculate distances.'} Restaurant pins are shown only for verified GPS coordinates.</p>`
       :`<div class="cards">${list.map(({p,d,s,matches})=>card(p,matchBadge(s),d,matches)).join('')}</div>`;
-    return `<div class="view rh">${head}${controls}${statusLine()}${seg}${body}</div>`;
+    return `<div class="view rh">${head}${controls}${statusLine()}${smartPick}${seg}${body}</div>`;
   },
   5(){
     const p=getPlace(S.sel);if(!p)return views[0]();
@@ -615,7 +706,7 @@ const views={
       <label class="lbl" for="f-note">Note for the vendor (optional)</label>
       <input class="inp" id="f-note" data-f="note" value="${esc(S.form.note)}" placeholder="Less pepper, extra egg...">
       <div class="sec"><h3>Pay with</h3><div class="chips" style="margin-top:0">${pays}</div>
-        <p class="maphint">${S.form.pay==='cash'?'Pay in cash when you '+(S.mode==='delivery'?'receive':'collect')+' your food.':'You get a prompt on your phone to approve. Demo: no money is taken.'}</p></div>
+        <p class="maphint">${S.form.pay==='cash'?'Pay in cash when you '+(S.mode==='delivery'?'receive':'collect')+' your food.':'You get a prompt on your phone to approve.'}</p></div>
       <div class="sec"><div class="row2"><span>Food</span><span>${money(t.sub)}</span></div>
         ${S.mode==='delivery'?`<div class="row2"><span>Delivery fee</span><span>${del.km===null?'Unavailable':money(t.fee)}</span></div>`:''}
         <div class="row2"><span>Service fee</span><span>${money(t.svc)}</span></div>
@@ -660,7 +751,7 @@ const views={
   12(){
     ensureGreeting();
     const ph=SUPPORT.phone?`<a href="tel:${esc(SUPPORT.phone.replace(/[^\d+]/g,''))}"><span>Call support</span><small>${esc(SUPPORT.phone)}</small></a>`:`<button data-a="nochan"><span>Call support</span><small>Number set at launch</small></button>`;
-    const wa=SUPPORT.whatsapp?`<a href="https://wa.me/${esc(SUPPORT.whatsapp.replace(/\D/g,''))}" target="_blank" rel="noopener"><span>WhatsApp</span><small>Chat with an agent</small></a>`:`<button data-a="nochan"><span>WhatsApp</span><small>Number set at launch</small></button>`;
+    const wa=SUPPORT.whatsapp?`<a href="https://wa.me/${esc(SUPPORT.whatsapp.replace(/\D/g,'').replace(/^0/,'233'))}" target="_blank" rel="noopener"><span>WhatsApp</span><small>Chat with an agent</small></a>`:`<button data-a="nochan"><span>WhatsApp</span><small>Number set at launch</small></button>`;
     const em=`<a href="mailto:${esc(SUPPORT.email)}"><span>Email</span><small>${esc(SUPPORT.email)}</small></a>`;
     const quick=['Where is my order?','Change my address','Payment problem','Cancel an order','Something is wrong with my food','Talk to an agent'];
     return `<div class="view detail"><h2>Customer support</h2><p class="facts">Agents online ${esc(SUPPORT.hours)}.</p>
@@ -931,7 +1022,7 @@ function render(keep){
   const content=S.dataError?`<div class="view auth-welcome"><div class="welcome-panel"><h2>Restaurant directory unavailable</h2><p>Reload the page after checking your connection to try again.</p></div></div>`:views[S.step]();
   const menuDialog=S.menuModal?menuDialogHtml():'';
   const productDialog=S.productModal?productDialogHtml():'';
-  $screen.innerHTML=error+content+menuDialog+productDialog+cart+(showNav()?navbar():'')+'<div class="toast" id="toast" role="status"></div>';
+  $screen.innerHTML=error+content+menuDialog+productDialog+cart+(showNav()?navbar():'')+aiFoodAssistantHtml()+'<div class="toast" id="toast" role="status"></div>';
   $screen.classList.toggle('hasnav',showNav());$screen.classList.toggle('hascart',!!cart);
   const v=$screen.querySelector('.view');
   if(v){v.scrollTop=y;if(keep)v.style.animation='none'}
@@ -1085,6 +1176,21 @@ $screen.addEventListener('click',e=>{
   }
   else if(a==='social')toast('Currently not available');
   else if(a==='search-home')runHomeSearch();
+  else if(a==='ai-voice')startVoiceFoodSearch();
+  else if(a==='ai-search')runAiFoodSearch();
+  else if(a==='ai-close'){
+    S.aiOpen=false;
+    if(speechRecognition&&S.aiListening){const recognition=speechRecognition;speechRecognition=null;S.aiListening=false;recognition.stop()}
+    render(true);
+  }
+  else if(a==='ai-order'){
+    const place=getPlace(el.dataset.id);
+    if(!place){toast('This restaurant is no longer available in the directory.');return}
+    const meal=menuFor(place).find(item=>item.key===el.dataset.k);
+    if(!meal||typeof meal.price!=='number'){toast('This dish cannot be ordered until its price is verified.');return}
+    S.aiOpen=false;S.hist=[0];S.step=5;S.sel=place.id;S.menuModal=true;S.menuFocusPending=false;
+    S.productKey=meal.key;S.productAddons.clear();S.productModal=true;S.productFocusPending=true;S.productFocusKey=null;render(true);
+  }
   else if(a==='start'){S.foods.clear();S.budget=null;S.area=null;S.search='';S.live=false;nav(1)}
   else if(a==='home-food'){S.foods=new Set([el.dataset.k]);S.budget=null;S.area=null;S.search='';S.live=false;S.hist=[0];S.step=2;render()}
   else if(a==='home-category'){S.homeCategory=el.dataset.k||'all';render(true)}
@@ -1195,6 +1301,10 @@ $screen.addEventListener('input',e=>{
   const f=e.target.dataset&&e.target.dataset.f;
   if(f)S.form[f]=e.target.value;
   if(e.target.id==='home-search')S.search=e.target.value;
+  if(e.target.id==='ai-food-request'){
+    S.aiRequest=e.target.value;S.aiSearched=false;S.aiMessage='';
+    const results=$screen.querySelector('.ai-food-results');if(results)results.remove();
+  }
   if(e.target.id==='restaurant-search'){
     S.search=e.target.value;
     const start=e.target.selectionStart,end=e.target.selectionEnd;
@@ -1216,6 +1326,12 @@ $screen.addEventListener('change',e=>{
   render(true);
 });
 $screen.addEventListener('keydown',e=>{
+  if(S.aiOpen&&e.key==='Escape'){
+    e.preventDefault();
+    const close=$screen.querySelector('[data-a="ai-close"]');
+    if(close)close.click();
+    return;
+  }
   if(S.productModal&&e.key==='Escape'){
     e.preventDefault();S.productModal=false;S.productFocusPending=false;S.productRestorePending=true;render(true);return;
   }
@@ -1239,6 +1355,7 @@ $screen.addEventListener('keydown',e=>{
     else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
   }
   if(e.key==='Enter'&&e.target.id==='home-search'){e.preventDefault();runHomeSearch()}
+  if(e.key==='Enter'&&e.target.id==='ai-food-request'){e.preventDefault();runAiFoodSearch()}
   if(e.key==='Enter'&&e.target.id==='chatin'){e.preventDefault();if(e.target.value.trim()){say(e.target.value);e.target.value=''}}
 });
 

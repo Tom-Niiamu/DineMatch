@@ -8,7 +8,7 @@ const vm=require('node:vm');
 
 const root=path.resolve(__dirname,'..');
 const targetAreas=['Osu','East Legon','Madina','Spintex','Labone','Adabraka','Kokomlemle','Legon','Lapaz','Dansoman'];
-let server,context,database,filters,restaurants,locations,categories,coverage,requestCount=0;
+let server,context,database,filters,foodAssistant,restaurants,locations,categories,coverage,requestCount=0;
 
 test.before(async()=>{
   server=http.createServer(async(req,res)=>{
@@ -33,9 +33,11 @@ test.before(async()=>{
     fetch,URL,console
   });
   vm.runInContext(await fs.readFile(path.join(root,'js','filters.js'),'utf8'),context);
+  vm.runInContext(await fs.readFile(path.join(root,'js','food-assistant.js'),'utf8'),context);
   vm.runInContext(await fs.readFile(path.join(root,'js','database.js'),'utf8'),context);
   database=context.window.DineMatchDatabase;
   filters=context.window.DineMatchFilters;
+  foodAssistant=context.window.DineMatchFoodAssistant;
   await database.load();
   restaurants=database.getAllRestaurants();
   locations=database.getLocations();
@@ -133,6 +135,14 @@ test('welcome screen uses the supplied local cover and retains Continue',async()
   assert.ok(app.includes('data-a="welcome-continue"'));
   assert.ok(styles.includes('.welcome-cover{position:absolute;inset:0;z-index:-2;width:100%;height:100%;background:#111;object-fit:cover;'));
   assert.ok(!styles.includes('@media (min-width:861px){.welcome-cover{object-fit:contain}}'));
+});
+
+test('mobile form controls prevent automatic focus zoom without changing browser zoom',async()=>{
+  const html=await fs.readFile(path.join(root,'dinematch-live.html'),'utf8');
+  const styles=await fs.readFile(path.join(root,'style.css'),'utf8');
+  assert.match(html,/<meta name="viewport" content="width=device-width, initial-scale=1">/);
+  assert.match(styles,/@media \(max-width:700px\)\{\s*input:not\(\[type="checkbox"\]\):not\(\[type="radio"\]\):not\(\[type="range"\]\),select,textarea\{font-size:16px\}\s*\}/);
+  assert.doesNotMatch(styles,/(?:^|[;{])\s*zoom\s*:/);
 });
 
 test('app opens without a splash screen or entrance animation',async()=>{
@@ -491,6 +501,57 @@ test('search combines with the selected filters and returns only matching dishes
       assert.ok(filters.matchesBudget(meal.price,0));
     }
   }
+});
+
+test('AI food matching keeps specific dish intent and applies budget and area constraints',()=>{
+  const place={
+    id:'assistant-test',name:'Test Kitchen',directoryRecord:true,area:'Osu',
+    location:{cityId:'accra'},
+    menu:[
+      {key:'jollof-59',name:'Chicken Jollof',categoryId:'rice',price:59,priceStatus:'verified'},
+      {key:'jollof-60',name:'Jollof Special',categoryId:'rice',price:60,priceStatus:'verified'},
+      {key:'fried-rice',name:'Fried Rice',categoryId:'rice',price:30,priceStatus:'verified'},
+      {key:'salad',name:'Garden Salad Bowl',categoryId:'veg',price:30,priceStatus:'verified'}
+    ]
+  };
+  const options={categoryIds:categories.map(category=>category.id),neighbourhoods:['Osu','Madina'],cityId:'accra',cityName:'Accra'};
+  const under=foodAssistant.findMeals('Jollof rice under GH₵60',[place],options);
+  assert.deepEqual(Array.from(under,result=>result.meal.key),['jollof-59']);
+  const upTo=foodAssistant.findMeals('Jollof up to GH₵60',[place],options);
+  assert.deepEqual(Array.from(upTo,result=>result.meal.key),['jollof-59','jollof-60']);
+  const vegetarian=foodAssistant.findMeals('Vegetarian',[place],options);
+  assert.deepEqual(Array.from(vegetarian,result=>result.meal.key),['salad']);
+  const madinaPlace={...place,id:'madina-test',area:'Madina',menu:[
+    {key:'waakye',name:'Waakye Special',categoryId:'local',price:45,priceStatus:'verified'}
+  ]};
+  const waakye=foodAssistant.findMeals('Waakye in Madina',[place,madinaPlace],options);
+  assert.deepEqual(Array.from(waakye,result=>result.meal.key),['waakye']);
+  assert.equal(waakye[0].place.area,'Madina');
+});
+
+test('AI food matching understands spoken-number budgets with a city and neighbourhood',()=>{
+  const place={
+    id:'spoken-request-test',name:'Madina Kitchen',directoryRecord:true,area:'Madina',
+    location:{cityId:'accra'},
+    menu:[
+      {key:'jollof-49',name:'Chicken Jollof',categoryId:'rice',price:49,priceStatus:'verified'},
+      {key:'jollof-50',name:'Chicken Jollof Special',categoryId:'rice',price:50,priceStatus:'verified'},
+      {key:'jollof-51',name:'Chicken Jollof Family',categoryId:'rice',price:51,priceStatus:'verified'}
+    ]
+  };
+  const options={categoryIds:categories.map(category=>category.id),neighbourhoods:['Osu','Madina'],cityId:'accra',cityName:'Accra'};
+  const under=foodAssistant.findMeals(
+    'I want chicken jollof under fifty Ghana cedis in Madina, Accra',[place],options
+  );
+  assert.deepEqual(Array.from(under,result=>result.meal.key),['jollof-49']);
+  const budget=foodAssistant.findMeals(
+    'I would like chicken jollof, my budget is fifty cedis, in Madina, Accra',[place],options
+  );
+  assert.deepEqual(Array.from(budget,result=>result.meal.key),['jollof-49','jollof-50']);
+  const currencyCode=foodAssistant.findMeals(
+    'Chicken jollof for GHS 50 in Madina',[place],options
+  );
+  assert.deepEqual(Array.from(currencyCode,result=>result.meal.key),['jollof-49','jollof-50']);
 });
 
 test('refresh reloads all datasets instead of returning the prior in-memory copy',async()=>{
