@@ -20,17 +20,19 @@ const STAGE_NAMES={delivery:['Order received','Preparing your food','On the way'
 const OSM_TILES='https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 
 const $screen=document.getElementById('screen');
-let toastTimer,map=null,youMarker=null,flowEls=null,mapLayer=null,riderMarker=null,botTimer,speechRecognition=null;
+let toastTimer,map=null,youMarker=null,flowEls=null,mapLayer=null,riderMarker=null,botTimer,speechRecognition=null,sessionSaveTimer=null;
+let aiHoldPointerId=null,aiHoldKey=null,aiReleaseRequested=false,aiRecognitionStarted=false,aiVoiceTranscript='',aiVoiceFailed=false,aiIgnoreActivationClick=false;
 const storedBudgetValue=localStorage.getItem('dinematch_monthly_budget')??localStorage.getItem('chopnear_monthly_budget');
 const storedBudget=storedBudgetValue===null?NaN:Number(storedBudgetValue);
 const storedTheme='light';
 const LOCAL_ACCOUNTS_KEY='dinematch_local_accounts_v1';
+const SESSION_STATE_KEY='dinematch_app_state_v1';
 const S={
   step:17,currentUser:null,city:'accra',area:null,foods:new Set(),budget:null,search:'',homeCategory:'all',
   live:false,user:null,places:[],index:new Map(),saved:new Map(),sel:null,menuModal:false,menuFocusPending:false,menuRestorePending:false,
   productModal:false,productKey:null,productAddons:new Set(),productFocusPending:false,productFocusKey:null,productRestorePending:false,view:'list',loading:false,loadKey:'',radius:5000,
   mp:{places:[],center:null,key:'',loading:false,offline:false},form:{dest:null,address:'',phone:'',pay:'cash',note:''},
-  mode:'pickup',cart:{vendor:null,items:[]},orders:[],hist:[],chat:[],
+  mode:'pickup',cart:{vendor:null,items:[]},orders:[],orderSel:null,hist:[],chat:[],viewScrollTop:0,restoreScrollOnRender:false,
   locating:false,watchId:null,monthlyBudget:Number.isFinite(storedBudget)&&storedBudget>=0?storedBudget:450,theme:storedTheme,
   paymentPrompt:false,ratingOrder:null,dataError:null,dataReady:false,
   aiOpen:false,aiRequest:'',aiSearched:false,aiListening:false,aiMessage:''
@@ -53,6 +55,127 @@ function readLocalAccounts(){
     throw new Error('Saved account data has an invalid format.');
   }
   return accounts;
+}
+const sessionPoint=point=>point&&Number.isFinite(point.lat)&&Number.isFinite(point.lon)&&
+  Math.abs(point.lat)<=90&&Math.abs(point.lon)<=180?{lat:point.lat,lon:point.lon}:null;
+function sessionOrder(order){
+  if(!order||typeof order.id!=='string'||!Number.isFinite(order.created)||order.created<=0||
+    !order.vendor||typeof order.vendor.id!=='string'||typeof order.vendor.name!=='string'||
+    !['pickup','delivery'].includes(order.mode)||!Number.isInteger(order.stage)||order.stage<0||order.stage>3||
+    !Array.isArray(order.items)||![order.sub,order.fee,order.svc,order.total,order.eta].every(value=>Number.isFinite(value)&&value>=0))return null;
+  const items=order.items.filter(item=>item&&typeof item.key==='string'&&typeof item.name==='string'&&
+    Number.isFinite(item.price)&&item.price>=0&&Number.isInteger(item.qty)&&item.qty>0&&item.qty<=99)
+    .map(item=>({key:item.key.slice(0,200),name:item.name.slice(0,150),price:item.price,qty:item.qty,image:safeImageUrl(item.image)}));
+  if(!items.length)return null;
+  const pay=PAYS.some(([key])=>key===order.pay)?order.pay:'cash';
+  const vendorPoint=sessionPoint({lat:order.vendor.lat,lon:order.vendor.lon});
+  return {
+    id:order.id,created:order.created,stage:order.stage,cancelled:!!order.cancelled,rating:Number.isFinite(order.rating)?order.rating:null,
+    vendor:{id:order.vendor.id,name:order.vendor.name,lat:vendorPoint?vendorPoint.lat:null,
+      lon:vendorPoint?vendorPoint.lon:null,addr:typeof order.vendor.addr==='string'?order.vendor.addr.slice(0,300):''},
+    items,mode:order.mode,address:typeof order.address==='string'?order.address.slice(0,300):'',
+    phone:typeof order.phone==='string'?order.phone.slice(0,30):'',pay,note:typeof order.note==='string'?order.note.slice(0,200):'',
+    sub:order.sub,fee:order.fee,svc:order.svc,total:order.total,eta:order.eta,dest:sessionPoint(order.dest),route:null
+  };
+}
+function saveSessionState(){
+  if(!S.dataReady)return;
+  const view=$screen.querySelector('.view');
+  if(view)S.viewScrollTop=view.scrollTop;
+  const state={
+    version:1,step:S.step,hist:S.hist.slice(-30),city:S.city,area:S.area,foods:[...S.foods],
+    budget:S.budget,search:S.search,homeCategory:S.homeCategory,sel:S.sel,view:S.view,radius:S.radius,
+    form:{dest:sessionPoint(S.form.dest),address:S.form.address.slice(0,300),phone:S.form.phone.slice(0,30),
+      pay:S.form.pay,note:S.form.note.slice(0,200)},
+    mode:S.mode,cart:{vendorId:S.cart.vendor&&S.cart.vendor.id,items:S.cart.items.map(item=>({key:item.key,qty:item.qty}))},
+    orders:S.orders.slice(0,30).map(sessionOrder).filter(Boolean),orderSel:S.orderSel,
+    savedIds:[...S.saved.keys()],chat:S.chat.slice(-50).map(message=>({from:message.from,text:String(message.text).slice(0,1000)})),
+    currentUser:S.currentUser?{name:S.currentUser.name,email:S.currentUser.email}:null,
+    aiOpen:S.aiOpen,aiRequest:S.aiRequest.slice(0,500),aiSearched:S.aiSearched,
+    menuModal:S.menuModal,productModal:S.productModal,productKey:S.productKey,
+    productAddons:[...S.productAddons],paymentPrompt:S.paymentPrompt,viewScrollTop:S.viewScrollTop
+  };
+  try{sessionStorage.setItem(SESSION_STATE_KEY,JSON.stringify(state))}
+  catch(error){console.error('DineMatch page state could not be saved for this tab:',error)}
+}
+function restoreSessionState(){
+  let state;
+  try{
+    const saved=sessionStorage.getItem(SESSION_STATE_KEY);
+    if(saved===null)return;
+    state=JSON.parse(saved);
+  }catch(error){
+    console.error('DineMatch page state could not be restored for this tab:',error);
+    return;
+  }
+  if(!state||state.version!==1||!Number.isInteger(state.step)||typeof views[state.step]!=='function'){
+    console.warn('DineMatch page state has an unsupported format; opening the welcome screen.');
+    return;
+  }
+  if(typeof state.city==='string'&&CITIES[state.city])S.city=state.city;
+  S.index.clear();S.places=samplePlaces(null);
+  S.loadKey=keyNow();S.offline=true;S.live=false;S.user=null;S.watchId=null;
+  if(state.area==null||typeof state.area==='string'&&city().areas[state.area])S.area=state.area;
+  S.foods=new Set(Array.isArray(state.foods)?state.foods.filter(food=>FOODS.some(item=>item.k===food)):[]);
+  S.budget=Number.isInteger(state.budget)&&BUDGETS[state.budget]?state.budget:null;
+  S.search=typeof state.search==='string'?state.search.slice(0,200):'';
+  S.homeCategory=typeof state.homeCategory==='string'&&
+    (state.homeCategory==='all'||state.homeCategory==='saved'||FOODS.some(food=>food.k===state.homeCategory))?state.homeCategory:'all';
+  S.sel=typeof state.sel==='string'&&S.index.has(state.sel)?state.sel:null;
+  S.view=state.view==='map'?'map':'list';
+  S.radius=state.radius===10000?10000:5000;
+  S.hist=Array.isArray(state.hist)?state.hist.filter(step=>Number.isInteger(step)&&typeof views[step]==='function').slice(-30):[];
+  S.mode=state.mode==='delivery'?'delivery':'pickup';
+  if(state.form&&typeof state.form==='object'){
+    S.form={
+      dest:sessionPoint(state.form.dest),
+      address:typeof state.form.address==='string'?state.form.address.slice(0,300):'',
+      phone:typeof state.form.phone==='string'?state.form.phone.slice(0,30):'',
+      pay:PAYS.some(([key])=>key===state.form.pay)?state.form.pay:'cash',
+      note:typeof state.form.note==='string'?state.form.note.slice(0,200):''
+    };
+  }
+  S.cart={vendor:null,items:[]};
+  if(state.cart&&typeof state.cart.vendorId==='string'){
+    const vendor=S.index.get(state.cart.vendorId);
+    if(vendor&&Array.isArray(state.cart.items)){
+      const menu=menuFor(vendor);
+      S.cart={vendor,items:state.cart.items.filter(item=>item&&typeof item.key==='string'&&
+        Number.isInteger(item.qty)&&item.qty>0&&menu.some(meal=>meal.key===item.key&&typeof meal.price==='number'))
+        .map(item=>{const meal=menu.find(entry=>entry.key===item.key);return {key:meal.key,name:meal.name,price:meal.price,qty:item.qty,image:meal.image}})};
+      if(!S.cart.items.length)S.cart.vendor=null;
+    }
+  }
+  S.orders=Array.isArray(state.orders)?state.orders.map(sessionOrder).filter(Boolean):[];
+  S.orderSel=typeof state.orderSel==='string'&&S.orders.some(order=>order.id===state.orderSel)?state.orderSel:null;
+  S.saved=new Map();
+  if(Array.isArray(state.savedIds))state.savedIds.forEach(id=>{const place=S.index.get(id);if(place)S.saved.set(id,place)});
+  S.chat=Array.isArray(state.chat)?state.chat.filter(message=>message&&
+    ['bot','user'].includes(message.from)&&typeof message.text==='string')
+    .slice(-50).map(message=>({from:message.from,text:message.text.slice(0,1000)})):[];
+  S.currentUser=null;
+  if(state.currentUser&&typeof state.currentUser.email==='string'&&validEmail(state.currentUser.email)){
+    const email=state.currentUser.email.toLowerCase();
+    try{
+      const account=readLocalAccounts()[email];
+      if(account&&account.email===email&&typeof account.name==='string')S.currentUser={name:account.name,email};
+    }catch(error){console.error('DineMatch saved account could not be validated while restoring this tab:',error)}
+  }
+  S.aiOpen=!!state.aiOpen;S.aiRequest=typeof state.aiRequest==='string'?state.aiRequest.slice(0,500):'';
+  S.aiSearched=!!state.aiSearched;S.aiListening=false;S.aiMessage='';
+  S.menuModal=!!state.menuModal&&!!S.sel;S.productKey=typeof state.productKey==='string'?state.productKey:null;
+  const selectedPlace=getPlace(S.sel),selectedMenu=selectedPlace?menuFor(selectedPlace):[];
+  S.productModal=!!state.productModal&&S.menuModal&&selectedMenu.some(meal=>meal.key===S.productKey);
+  S.productAddons=new Set(Array.isArray(state.productAddons)?state.productAddons.filter(key=>
+    selectedMenu.some(meal=>meal.key===key)):[]);
+  S.paymentPrompt=state.step===9&&!!state.paymentPrompt;
+  S.viewScrollTop=Number.isFinite(state.viewScrollTop)&&state.viewScrollTop>=0?state.viewScrollTop:0;
+  S.step=state.step;
+  if(S.step===16&&!S.currentUser){S.step=13;S.hist=[]}
+  if(S.step===11&&!curOrder())S.step=10;
+  if((S.step===5||S.step===6)&&!getPlace(S.sel))S.step=4;
+  if(S.step===9&&!S.cart.items.length)S.step=4;
+  S.restoreScrollOnRender=true;
 }
 const toHex=bytes=>Array.from(new Uint8Array(bytes),byte=>byte.toString(16).padStart(2,'0')).join('');
 async function hashLocalPassword(password,salt){
@@ -191,38 +314,105 @@ function runAiFoodSearch(){
 }
 function aiFoodAssistantHtml(){
   if(![0,4,5,6,7,8,10,11,12,16,18].includes(S.step)||S.dataError)return '';
-  const panel=S.aiOpen?`<section class="ai-food-panel" role="dialog" aria-labelledby="ai-food-title">
-    <header class="ai-food-panel-head"><div><h2 id="ai-food-title">Order with your voice</h2><p>Say the dish, budget, and area together.</p></div>
+  const panel=`<section class="ai-food-panel" role="dialog" aria-labelledby="ai-food-title" ${S.aiOpen?'':'hidden'}>
+    <header class="ai-food-panel-head"><div><h2 id="ai-food-title">Order with your voice</h2><p>Press and hold the microphone while speaking; release to search.</p></div>
       <button type="button" data-a="ai-close" aria-label="Close voice order assistant">×</button></header>
     <label class="ai-food-label" for="ai-food-request">Or type your order</label>
     <div class="ai-food-input-row"><input id="ai-food-request" value="${esc(S.aiRequest)}" placeholder="Jollof under 50 cedis in Madina" autocomplete="off"></div>
     <button type="button" class="ai-food-submit" data-a="ai-search">Find dishes</button>
-    <p class="ai-food-note" role="status">${S.aiMessage||'Tap the microphone to speak. Browser speech recognition may need internet access.'}</p>
+    <p class="ai-food-note" role="status">${esc(S.aiMessage||'Press and hold the microphone to speak, then release to search.')}</p>
     ${aiFoodResultsHtml()}
-  </section>`:'';
-  const label=S.aiListening?'Stop voice order':'Start a voice order';
+  </section>`;
+  const label=S.aiListening?'Release to search':'Press and hold to speak';
   const launcher=`<button type="button" class="ai-food-launcher${S.aiListening?' listening':''}" data-a="ai-voice" aria-label="${label}" aria-pressed="${S.aiListening}">
     ${svg('<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0014 0v-2M12 19v3M8 22h8"/>')}
   </button>`;
   return panel+launcher;
 }
+function updateAiVoiceUi(){
+  const launcher=$screen.querySelector('.ai-food-launcher');
+  if(launcher){
+    launcher.classList.toggle('listening',S.aiListening);
+    launcher.setAttribute('aria-pressed',String(S.aiListening));
+    launcher.setAttribute('aria-label',S.aiListening?'Release to search':'Press and hold to speak');
+  }
+  const panel=$screen.querySelector('.ai-food-panel');
+  if(panel)panel.hidden=!S.aiOpen;
+  const status=panel&&panel.querySelector('.ai-food-note');
+  if(status)status.textContent=S.aiMessage||'Press and hold the microphone to speak, then release to search.';
+  const input=panel&&panel.querySelector('#ai-food-request');
+  if(input&&input.value!==S.aiRequest)input.value=S.aiRequest;
+  saveSessionState();
+}
+function finishAiVoiceSearch(){
+  aiReleaseRequested=false;aiRecognitionStarted=false;S.aiListening=false;
+  if(aiVoiceFailed){updateAiVoiceUi();return}
+  const transcript=aiVoiceTranscript.trim();
+  aiVoiceTranscript='';
+  if(!transcript){
+    S.aiSearched=false;S.aiMessage='No speech was captured. Press and hold the microphone to try again, or type your request.';
+    updateAiVoiceUi();return;
+  }
+  S.aiRequest=transcript;S.aiSearched=true;S.aiMessage='I heard: '+transcript+'. Finding matching dishes now.';
+  render(true);
+}
+function stopVoiceFoodSearch(){
+  aiReleaseRequested=true;
+  if(aiVoiceFailed){updateAiVoiceUi();return}
+  if(!speechRecognition){finishAiVoiceSearch();return}
+  if(!aiRecognitionStarted)return;
+  try{speechRecognition.stop()}
+  catch(error){
+    console.error('DineMatch voice search could not stop cleanly:',error);
+    speechRecognition=null;S.aiListening=false;aiVoiceFailed=true;
+    S.aiMessage='Voice input could not be completed. Try again or type your request.';
+    updateAiVoiceUi();
+  }
+}
+function cancelVoiceFoodSearch(){
+  const recognition=speechRecognition;
+  speechRecognition=null;aiReleaseRequested=false;aiRecognitionStarted=false;
+  aiVoiceTranscript='';aiVoiceFailed=true;aiHoldPointerId=null;aiHoldKey=null;
+  S.aiListening=false;
+  if(recognition){
+    try{recognition.abort()}
+    catch(error){console.error('DineMatch voice search could not be cancelled cleanly:',error)}
+  }
+}
 function startVoiceFoodSearch(){
-  if(speechRecognition&&S.aiListening){speechRecognition.stop();return}
-  S.aiOpen=true;S.aiSearched=false;S.aiMessage='Starting voice input...';render(true);
+  if(speechRecognition&&S.aiListening)return;
+  S.aiOpen=true;S.aiSearched=false;S.aiListening=false;S.aiMessage='Starting voice input...';
+  aiReleaseRequested=false;aiRecognitionStarted=false;aiVoiceTranscript='';aiVoiceFailed=false;
+  updateAiVoiceUi();
   const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!Recognition){S.aiMessage='Voice input is not supported in this browser. Type your request instead.';render(true);return}
+  if(!Recognition){
+    aiVoiceFailed=true;S.aiMessage='Voice input is not supported in this browser. Type your request instead.';
+    updateAiVoiceUi();return;
+  }
   const recognition=new Recognition();
-  recognition.lang='en-GH';recognition.interimResults=false;recognition.maxAlternatives=1;
-  recognition.onstart=()=>{S.aiListening=true;S.aiMessage='Listening. Say what you would like to order.';render(true)};
+  recognition.lang='en-GH';recognition.interimResults=true;recognition.maxAlternatives=1;
+  recognition.onstart=()=>{
+    if(speechRecognition!==recognition)return;
+    aiRecognitionStarted=true;S.aiListening=true;
+    S.aiMessage=aiReleaseRequested?'Finishing your request...':'Listening. Release the microphone when you are done.';
+    updateAiVoiceUi();
+    if(aiReleaseRequested)stopVoiceFoodSearch();
+  };
   recognition.onresult=event=>{
-    const transcript=event.results&&event.results[0]&&event.results[0][0]&&event.results[0][0].transcript;
-    if(typeof transcript==='string'&&transcript.trim()){
-      S.aiRequest=transcript.trim();S.aiSearched=true;S.aiMessage='I heard: '+S.aiRequest+'. Finding matching dishes now.';
-    }else S.aiMessage='I could not hear a request. Try again or type what you want.';
-    S.aiListening=false;render(true);
+    if(speechRecognition!==recognition)return;
+    const transcript=Array.from(event.results||[]).map(result=>
+      result&&result[0]&&typeof result[0].transcript==='string'?result[0].transcript:'').filter(Boolean).join(' ').trim();
+    if(transcript){
+      aiVoiceTranscript=transcript;
+      S.aiMessage='Listening: '+transcript+' — release to search.';
+      updateAiVoiceUi();
+    }
   };
   recognition.onerror=event=>{
-    S.aiListening=false;
+    if(speechRecognition!==recognition)return;
+    if(event.error==='aborted'&&aiReleaseRequested)return;
+    speechRecognition=null;aiRecognitionStarted=false;aiReleaseRequested=false;aiVoiceFailed=true;
+    aiVoiceTranscript='';S.aiListening=false;
     const messages={
       'not-allowed':'Microphone access was blocked. Allow microphone access or type your request.',
       'service-not-allowed':'The browser blocked its speech-recognition service. Check browser settings or type your request.',
@@ -234,19 +424,25 @@ function startVoiceFoodSearch(){
     };
     const errorCode=typeof event.error==='string'?event.error:'';
     S.aiMessage=messages[errorCode]||`Voice input failed${errorCode?' ('+errorCode+')':''}. Try again or type your request.`;
-    render(true);
+    updateAiVoiceUi();
   };
   recognition.onend=()=>{
-    if(S.aiListening&&!S.aiSearched)S.aiMessage='Voice input stopped. Try again or type your request.';
-    S.aiListening=false;
-    if(speechRecognition===recognition)speechRecognition=null;
-    render(true);
+    if(speechRecognition!==recognition)return;
+    speechRecognition=null;aiRecognitionStarted=false;S.aiListening=false;
+    if(aiReleaseRequested){finishAiVoiceSearch();return}
+    if(aiHoldPointerId!==null||aiHoldKey!==null){
+      S.aiMessage=aiVoiceTranscript?'Speech captured. Release to search.':'Speech input ended. Release to try again.';
+    }else{
+      S.aiMessage='Voice input stopped. Press and hold the microphone to try again, or type your request.';
+    }
+    updateAiVoiceUi();
   };
   speechRecognition=recognition;
   try{recognition.start()}
   catch(error){
-    speechRecognition=null;S.aiListening=false;S.aiMessage='Could not start voice input. Try again or type your request.';
-    console.error('DineMatch voice search could not start:',error);render(true);
+    speechRecognition=null;S.aiListening=false;aiVoiceFailed=true;
+    S.aiMessage='Could not start voice input. Try again or type your request.';
+    console.error('DineMatch voice search could not start:',error);updateAiVoiceUi();
   }
 }
 const dimg=(k,image)=>{const src=safeImageUrl(image);return `<div class="dimg" aria-hidden="true">${src?`<img src="${esc(src)}" alt="" loading="eager">`:'🍽️'}</div>`};
@@ -1016,7 +1212,7 @@ const showCart=()=>cartCount()>0&&[4,5,6,7,8].includes(S.step);
 function render(keep){
   destroyMap();
   document.body.dataset.theme=S.theme;
-  const old=$screen.querySelector('.view'),y=keep&&old?old.scrollTop:0;
+  const old=$screen.querySelector('.view'),y=keep&&old?old.scrollTop:S.restoreScrollOnRender?S.viewScrollTop:0;
   const cart=showCart()?`<button class="cartbar" data-a="basket"><span>View basket · ${cartCount()} item${cartCount()>1?'s':''}</span><span>${money(cartSub())}</span></button>`:'';
   const error=S.dataError?`<p class="livebar warn" role="alert">Restaurant data could not be loaded. ${esc(S.dataError)} Check your connection or reload the page.</p>`:'';
   const content=S.dataError?`<div class="view auth-welcome"><div class="welcome-panel"><h2>Restaurant directory unavailable</h2><p>Reload the page after checking your connection to try again.</p></div></div>`:views[S.step]();
@@ -1025,7 +1221,8 @@ function render(keep){
   $screen.innerHTML=error+content+menuDialog+productDialog+cart+(showNav()?navbar():'')+aiFoodAssistantHtml()+'<div class="toast" id="toast" role="status"></div>';
   $screen.classList.toggle('hasnav',showNav());$screen.classList.toggle('hascart',!!cart);
   const v=$screen.querySelector('.view');
-  if(v){v.scrollTop=y;if(keep)v.style.animation='none'}
+  if(v){v.scrollTop=y;S.viewScrollTop=v.scrollTop;if(keep)v.style.animation='none'}
+  S.restoreScrollOnRender=false;
   if(S.productFocusPending){
     S.productFocusPending=false;
     const addon=$screen.querySelector('[data-focus-addon="true"]');
@@ -1054,6 +1251,7 @@ function render(keep){
   if(S.step===9&&S.mode==='delivery')initCheckoutMap();
   if(S.step===11){const o=curOrder();if(o&&o.mode==='delivery'&&!o.cancelled)initOrderMap(o)}
   if(S.step===12){const l=document.getElementById('chatlog');if(l)l.scrollTop=l.scrollHeight}
+  saveSessionState();
 }
 function toast(msg){
   const t=document.getElementById('toast');if(!t)return;
@@ -1136,6 +1334,33 @@ function useLiveLocation(after){
 }
 
 /* ---------- events ---------- */
+$screen.addEventListener('pointerdown',e=>{
+  const launcher=e.target.closest('[data-a="ai-voice"]');
+  if(!launcher||launcher.disabled||e.button!==0||aiHoldPointerId!==null)return;
+  e.preventDefault();
+  aiHoldPointerId=e.pointerId;
+  startVoiceFoodSearch();
+});
+window.addEventListener('pointerup',e=>{
+  if(aiHoldPointerId!==e.pointerId)return;
+  aiHoldPointerId=null;stopVoiceFoodSearch();
+});
+window.addEventListener('pointercancel',e=>{
+  if(aiHoldPointerId!==e.pointerId)return;
+  aiHoldPointerId=null;cancelVoiceFoodSearch();
+  S.aiMessage='Voice input was cancelled. Press and hold the microphone to try again, or type your request.';
+  updateAiVoiceUi();
+});
+window.addEventListener('keyup',e=>{
+  if(aiHoldKey!==e.code)return;
+  e.preventDefault();aiHoldKey=null;stopVoiceFoodSearch();
+  setTimeout(()=>{aiIgnoreActivationClick=false},0);
+});
+window.addEventListener('blur',()=>{
+  if(aiHoldPointerId!==null){aiHoldPointerId=null;stopVoiceFoodSearch()}
+  if(aiHoldKey!==null){aiHoldKey=null;stopVoiceFoodSearch()}
+  aiIgnoreActivationClick=false;
+});
 $screen.addEventListener('click',e=>{
   const el=e.target.closest('[data-a]');if(!el||el.disabled)return;
   const a=el.dataset.a;
@@ -1176,12 +1401,16 @@ $screen.addEventListener('click',e=>{
   }
   else if(a==='social')toast('Currently not available');
   else if(a==='search-home')runHomeSearch();
-  else if(a==='ai-voice')startVoiceFoodSearch();
+  else if(a==='ai-voice'){
+    if(e.detail===0){
+      if(aiIgnoreActivationClick){aiIgnoreActivationClick=false;return}
+      if(aiHoldKey==='assistive'){aiHoldKey=null;stopVoiceFoodSearch()}
+      else{aiHoldKey='assistive';startVoiceFoodSearch()}
+    }
+  }
   else if(a==='ai-search')runAiFoodSearch();
   else if(a==='ai-close'){
-    S.aiOpen=false;
-    if(speechRecognition&&S.aiListening){const recognition=speechRecognition;speechRecognition=null;S.aiListening=false;recognition.stop()}
-    render(true);
+    cancelVoiceFoodSearch();S.aiOpen=false;updateAiVoiceUi();
   }
   else if(a==='ai-order'){
     const place=getPlace(el.dataset.id);
@@ -1296,6 +1525,7 @@ $screen.addEventListener('click',e=>{
       if(S.currentUser)go(16);else nav(13);
     }
   }
+  saveSessionState();
 });
 $screen.addEventListener('input',e=>{
   const f=e.target.dataset&&e.target.dataset.f;
@@ -1317,7 +1547,15 @@ $screen.addEventListener('input',e=>{
     const output=document.getElementById('budget-output');
     if(output)output.textContent='GH₵ '+S.monthlyBudget.toFixed(2);
   }
+  saveSessionState();
 });
+$screen.addEventListener('scroll',e=>{
+  if(!e.target.matches('.view'))return;
+  S.viewScrollTop=e.target.scrollTop;
+  clearTimeout(sessionSaveTimer);
+  sessionSaveTimer=setTimeout(saveSessionState,150);
+},true);
+window.addEventListener('pagehide',saveSessionState);
 $screen.addEventListener('change',e=>{
   const filter=e.target.dataset&&e.target.dataset.filter;
   if(!filter)return;
@@ -1326,6 +1564,11 @@ $screen.addEventListener('change',e=>{
   render(true);
 });
 $screen.addEventListener('keydown',e=>{
+  const voiceButton=e.target.closest&&e.target.closest('[data-a="ai-voice"]');
+  if(voiceButton&&(e.code==='Space'||e.code==='Enter')){
+    if(e.repeat)return;
+    e.preventDefault();aiIgnoreActivationClick=true;aiHoldKey=e.code;startVoiceFoodSearch();return;
+  }
   if(S.aiOpen&&e.key==='Escape'){
     e.preventDefault();
     const close=$screen.querySelector('[data-a="ai-close"]');
@@ -1427,6 +1670,7 @@ async function initializeApp(){
     S.dataError=error.message||'An unknown data-loading error occurred.';
   }
   S.dataReady=true;
+  if(!S.dataError)restoreSessionState();
   render();
 }
 

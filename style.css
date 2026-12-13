@@ -899,6 +899,7 @@ button:active,.btn:active{transform:scale(.97)}
 @media (max-width:380px){.home-delivery-section{margin-left:14px;margin-right:14px}.home-delivery-card{gap:8px;padding:12px}.home-delivery-icon{width:36px;height:36px}.home-delivery-action{padding:8px}}
 
 .ai-food-panel{position:absolute;z-index:1300;right:14px;bottom:calc(146px + env(safe-area-inset-bottom));display:flex;width:min(420px,calc(100% - 28px));max-height:min(68dvh,600px);flex-direction:column;overflow:auto;padding:16px;border:1px solid var(--home-line);border-radius:22px;background:var(--home-surface);color:var(--home-ink);box-shadow:0 12px 40px rgba(16,27,59,.2)}
+.ai-food-panel[hidden]{display:none}
 .ai-food-panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .ai-food-panel-head h2{font-size:16px;line-height:1.2;letter-spacing:-.3px}
 .ai-food-panel-head p,.ai-food-note{margin-top:4px;color:var(--home-muted);font-size:10px;line-height:1.45}
@@ -917,7 +918,7 @@ button:active,.btn:active{transform:scale(.97)}
 .ai-food-result b{font-size:11px;line-height:1.35}
 .ai-food-result span,.ai-food-result small{overflow:hidden;color:var(--home-muted);font-size:9px;line-height:1.4;text-overflow:ellipsis}
 .ai-food-result button{flex:none;padding:8px 10px;border-radius:10px;background:var(--home-accent);color:#fff;font-size:10px;font-weight:800}
-.ai-food-launcher{position:absolute;z-index:1301;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));display:grid;width:56px;height:56px;place-items:center;border:3px solid #fff;border-radius:50%;background:var(--home-accent);color:#fff;box-shadow:0 5px 20px rgba(16,27,59,.3)}
+.ai-food-launcher{position:absolute;z-index:1301;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));display:grid;width:56px;height:56px;place-items:center;border:3px solid #fff;border-radius:50%;background:var(--home-accent);color:#fff;box-shadow:0 5px 20px rgba(16,27,59,.3);touch-action:none;user-select:none;-webkit-user-select:none}
 .ai-food-launcher svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ai-food-launcher.listening{background:#c73535;animation:ai-mic-pulse 1.3s infinite}
 .screen.hasnav .ai-food-launcher{bottom:calc(84px + env(safe-area-inset-bottom))}

@@ -145,6 +145,37 @@ test('mobile form controls prevent automatic focus zoom without changing browser
   assert.doesNotMatch(styles,/(?:^|[;{])\s*zoom\s*:/);
 });
 
+test('reload restores the active page and scroll position without persisting passwords',async()=>{
+  const app=await fs.readFile(path.join(root,'script.js'),'utf8');
+  const saveStart=app.indexOf('function saveSessionState(){');
+  const restoreStart=app.indexOf('\nfunction restoreSessionState(){',saveStart);
+  const save=app.slice(saveStart,restoreStart);
+  assert.ok(save.includes('sessionStorage.setItem(SESSION_STATE_KEY,JSON.stringify(state))'));
+  assert.match(save,/step:S\.step/);
+  assert.match(save,/viewScrollTop:S\.viewScrollTop/);
+  assert.doesNotMatch(save,/password/i);
+  assert.ok(app.includes("window.addEventListener('pagehide',saveSessionState)"));
+  assert.ok(app.includes('if(!S.dataError)restoreSessionState()'));
+});
+
+test('voice ordering searches only after microphone release',async()=>{
+  const app=await fs.readFile(path.join(root,'script.js'),'utf8');
+  const resultStart=app.indexOf('recognition.onresult=');
+  const resultEnd=app.indexOf('recognition.onerror=',resultStart);
+  const resultHandler=app.slice(resultStart,resultEnd);
+  const finishStart=app.indexOf('function finishAiVoiceSearch(){');
+  const finishEnd=app.indexOf('\nfunction stopVoiceFoodSearch(){',finishStart);
+  const finish=app.slice(finishStart,finishEnd);
+  assert.ok(app.includes("$screen.addEventListener('pointerdown'"));
+  assert.ok(app.includes("window.addEventListener('pointerup'"));
+  assert.ok(app.includes("window.addEventListener('keyup'"));
+  assert.ok(resultHandler.includes('aiVoiceTranscript=transcript'));
+  assert.ok(!resultHandler.includes('S.aiSearched=true'));
+  assert.ok(finish.includes('S.aiRequest=transcript;S.aiSearched=true'));
+  assert.ok(finish.includes('render(true)'));
+  assert.ok(app.includes('${esc(S.aiMessage||'));
+});
+
 test('app opens without a splash screen or entrance animation',async()=>{
   const app=await fs.readFile(path.join(root,'script.js'),'utf8');
   const styles=await fs.readFile(path.join(root,'style.css'),'utf8');
